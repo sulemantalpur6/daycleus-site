@@ -6,253 +6,877 @@
 <title>Daycleus: from your lifelong vision to what you do today</title>
 <meta name="description" content="Daycleus is a planner built on one idea: every task should serve something you care about. Write the life you want, break it into this year, this month and this week, and know why today matters.">
 <link rel="canonical" href="https://daycleus.com/">
-<meta name="theme-color" content="#f4f6f9">
+<meta name="theme-color" content="#eef1f5">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://daycleus.com/">
 <meta property="og:title" content="Daycleus: from your lifelong vision to what you do today">
 <meta property="og:description" content="Write the life you want, break it into this year, this month and this week, and know why today matters.">
-<meta property="og:image" content="https://daycleus.com/img/og.jpg">
+<meta property="og:image" content="https://daycleus.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Daycleus: from your lifelong vision to what you do today">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Geist;src:url(/fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--paper:#f4f6f9;--surface:#fff;--ink:#18212c;--ink-2:#4c5866;--ink-3:#5f6a77;--line:#dfe4ea;--accent:#2c5bc4;--accent-dark:#234a9f;--accent-soft:#e6edfb;--accent-mid:#8fa9e6}
+/* The app's own look, "Clear day" (daycleus/DESIGN.md): cool light colours, white cards with a thin edge and a
+   slight lift, 4px corners (6px for a tray around 4px controls), one cobalt accent, role colours as small marks. */
+:root{
+--paper:#f4f6f9;--side:#eef1f5;--surface:#fff;--ink:#18212c;--ink-2:#4c5866;--ink-3:#5f6a77;--line:#dfe4ea;
+--accent:#2c5bc4;--accent-soft:#e6edfb;--accent-mid:#8fa9e6;--ring:#b6c8f1;--ring-soft:#dbe5fa;--warn:#9a5b00;
+--family:#9333ea;--professional:#0e7490;--health:#1f7a5c;--self:#c2410c;--community:#a16207;
+--card:0 1px 2px rgba(24,33,44,.06),0 1px 3px rgba(24,33,44,.05);
+--lift:0 16px 48px rgba(24,33,44,.12),0 1px 3px rgba(24,33,44,.06);
+--bar:64px;--out:cubic-bezier(.22,1,.36,1);--gutter:max(24px,(100% - 1200px)/2)
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;font:16px/24px Geist,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:var(--accent)}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-h1,h2,h3,p{margin:0}
-.wrap{max-width:1120px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;font-weight:500;border-radius:4px;text-decoration:none;border:1px solid transparent}
-.btn-sm{height:36px;padding:0 14px;font-size:14px}
-.btn-primary{color:#fff;background:var(--accent)}
-.btn-primary:hover{background:var(--accent-dark)}
-.btn-white{color:var(--ink);background:#fff;border-color:var(--line)}
-.btn-white:hover{background:var(--paper)}
-.btn-ghost{color:var(--ink)}
-.btn-ghost:hover{background:#eef1f5}
-/* Top bar */
-.top{position:sticky;top:0;z-index:10;background:rgba(244,246,249,.92);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.top nav{display:flex;align-items:center;gap:32px;height:64px;padding:0 24px}
-.brand{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-size:20px;font-weight:600;letter-spacing:-.5px}
-.links{display:flex;gap:24px;font-size:14px;font-weight:500}
-.links a{color:var(--ink-2);text-decoration:none}
-.links a:hover{color:var(--ink)}
-.top .end{margin-left:auto;display:flex;gap:8px}
-/* Hero */
-.hero{position:relative;overflow:hidden;padding:96px 24px 0;text-align:center;background:var(--accent-soft) url(/img/rings.svg) center calc(300px - 1800px)/3600px no-repeat}
-.pill{display:inline-flex;align-items:center;height:28px;padding:0 12px;font-size:13px;font-weight:500;color:var(--accent);background:#fff;border:1px solid var(--accent-mid);border-radius:999px}
-h1{margin:20px auto 0;max-width:820px;font-size:60px;line-height:64px;font-weight:600;letter-spacing:-2px}
-.lead{margin:24px auto 0;max-width:620px;font-size:19px;line-height:30px;color:var(--ink-2)}
-.ctas{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.note{margin-top:14px;font-size:13px;color:var(--ink-2)}
-.shot{background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 16px 48px rgba(24,33,44,.10);overflow:hidden}
-.hero .shot{margin:64px auto 0;max-width:1120px;border-bottom:0;border-radius:4px 4px 0 0;box-shadow:0 24px 64px rgba(24,33,44,.14),0 2px 6px rgba(24,33,44,.06)}
-/* Sections */
-.sec{padding:112px 24px}
-.white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.eyebrow{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--accent)}
-h2{margin-top:8px;max-width:720px;font-size:40px;line-height:46px;font-weight:600;letter-spacing:-1px}
-.sub{margin-top:16px;max-width:640px;font-size:17px;line-height:28px;color:var(--ink-2)}
-.feature .shot{margin-top:40px}
-.feature+.feature{padding-top:0}
-.ladder{margin:48px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.ladder li{padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:4px}
-.ladder li:first-child{background:var(--accent-soft);border-color:var(--accent-mid)}
-.ladder li:last-child{background:var(--accent);border-color:var(--accent);color:#fff}
-.ladder li:last-child p{color:var(--accent-soft)}
-.ladder h3{margin-top:12px;font-size:16px;font-weight:600}
-.ladder p{margin-top:6px;font-size:14px;line-height:20px;color:var(--ink-2)}
-.day{margin-top:40px;display:grid;grid-template-columns:minmax(0,756fr) minmax(0,420fr);gap:24px;align-items:start;padding:32px;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 16px 48px rgba(24,33,44,.10)}
-.day img{border:1px solid var(--line);border-radius:4px}
-.day .stack{display:grid;gap:24px}
-.grid4{margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.grid4 h3{margin-top:12px;font-size:16px;font-weight:600}
-.grid4 p{margin-top:6px;font-size:15px;line-height:22px;color:var(--ink-2)}
-.faq{max-width:760px;margin:0 auto}
-.faq h2{margin:0 auto;text-align:center}
-.faq .list{margin-top:40px;border-top:1px solid var(--line)}
-details{border-bottom:1px solid var(--line)}
-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-size:17px;font-weight:500;cursor:pointer;list-style:none}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+#method,#about{scroll-margin-top:calc(var(--bar)*-1)}
+body{margin:0;font:400 16px/1.5 Geist,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+img{max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol{margin:0}
+p,h3{text-wrap:pretty}
+.hero-text p,.why,.end-text p,.stage p,.beat p{text-wrap:balance}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.ico{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2{font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,80px);line-height:1.04}
+h2{font-size:clamp(34px,4.6vw,64px);line-height:1.08}
+.wrap{padding-inline:var(--gutter)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;font-weight:500;border:1px solid transparent;border-radius:4px;text-decoration:none}
+.btn.main{color:#fff;background:var(--accent)}
+.btn.main:hover{filter:brightness(1.1)}
+.btn.white{color:var(--ink);background:#fff;border-color:var(--line)}
+.btn.white:hover{background:var(--side)}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+/* The app's section heading and its count */
+.sh{display:flex;align-items:center;gap:8px;padding:0 2px 6px;font-size:14px;line-height:20px;font-weight:600;border-bottom:1px solid var(--line)}
+.n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-soft);border-radius:99px}
+
+/* Header: the app's sidebar, laid flat. The white box slides to the part of the page you're in. */
+.top{position:fixed;inset:0 0 auto;z-index:20;background:var(--side);border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:calc(var(--bar) - 1px)}
+.top a,.menu a{text-decoration:none}
+.brand{display:flex;align-items:center;gap:8px;justify-self:start;min-height:44px;font-size:20px;font-weight:600;letter-spacing:-.025em;color:var(--ink)}
+.links{position:relative;display:flex;gap:4px}
+.links a{position:relative;display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;font-size:15px;font-weight:500;color:var(--ink-2);border-radius:4px;transition:color .2s}
+.links a:hover,.links [aria-current]{color:var(--ink)}
+.links .ico,.menu nav .ico{color:var(--ink-3);transition:color .3s}
+.links [aria-current] .ico,.menu [aria-current] .ico{color:var(--accent)}
+.mark{position:absolute;left:0;top:0;width:var(--w,0px);height:36px;background:#fff;border-radius:4px;box-shadow:var(--card);opacity:var(--show,0);transform:translateX(var(--x,0px))}
+.motion .mark{transition:transform .55s var(--out),width .55s var(--out),opacity .3s}
+.acts{display:flex;align-items:center;justify-self:end;gap:8px;white-space:nowrap;font-size:15px}
+.acts .btn{min-height:36px;padding:0 14px}
+.burger{display:none;place-items:center;width:44px;height:44px;border-radius:4px}
+.burger .ico{width:22px;height:22px}
+
+/* Phone and tablet menu: the app's sidebar. A native popover, so Escape and focus work by themselves. */
+.menu{width:100%;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;padding:0 24px 24px;overflow:auto;color:var(--ink);background:var(--side);border:0}
+.menu:popover-open{display:flex;flex-direction:column}
+.menu-top{display:flex;flex:none;align-items:center;justify-content:space-between;height:var(--bar)}
+.menu .burger{display:grid}
+.menu nav{display:grid;gap:4px;margin:12px 0 auto}
+.menu nav a{display:flex;align-items:center;gap:14px;min-height:54px;padding:0 14px;font-size:19px;font-weight:500;color:var(--ink-2);border-radius:4px}
+.menu nav .ico{width:20px;height:20px}
+.menu nav [aria-current]{color:var(--ink);background:#fff;box-shadow:var(--card)}
+.menu-end{display:grid;flex:none;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.motion .menu:popover-open :is(nav a,.menu-end){animation:rise .5s var(--out) calc(var(--i)*45ms) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media (max-width:1099px){
+html:has(.menu:popover-open){overflow:hidden}
+.head{grid-template-columns:1fr auto}
+.links,.acts .signin{display:none}
+.burger{display:grid}
+.acts .btn{min-height:44px}
+}
+@media (max-width:900px){:root{--bar:56px}}
+@media (max-width:700px){.top .head,.menu{padding-inline:16px}.acts{gap:4px}}
+
+/* A scene is a tall track with one screen pinned inside it. Without .motion it is an ordinary section. */
+.pin{position:relative;overflow:hidden}
+.scene{position:relative}
+.motion .scene{height:calc(var(--len)*100svh)}
+.motion .pin{position:sticky;top:0;height:100svh}
+
+/* The day ring, as behind the app's sign-in: a thin line, a dot in its gap and 96 clock marks */
+.dial{fill:none;overflow:visible}
+.dial .track-ring{stroke:var(--ring-soft);stroke-width:44}
+.dial path{stroke:var(--accent-mid);stroke-width:9;stroke-linecap:round;stroke-dasharray:1}
+.dial .marks{stroke:var(--accent-mid);stroke-width:12;stroke-dasharray:.14 .86}
+.dial .dot{fill:var(--accent)}
+
+/* 1. Sunrise */
+.hero{background:radial-gradient(circle at 50% 100%,#fff,var(--paper) 45%,var(--accent-soft))}
+.hero .pin{perspective:1600px;padding-top:160px}
+.now{position:absolute;inset:calc(var(--bar) + 20px) 0 auto;display:flex;justify-content:space-between;font-size:13px;line-height:18px;color:var(--ink-3)}
+.now[hidden]{display:none}
+.now div:last-child{text-align:right}
+.now b{display:block;font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.now i{font-size:16px;font-style:normal;font-weight:500;letter-spacing:0;color:var(--ink-3)}
+.hero-text{position:relative;z-index:1;padding-inline:24px;text-align:center}
+.hero-text h1{max-width:1240px;margin-inline:auto}
+.hero-text p{max-width:820px;margin:20px auto 24px;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--ink-2)}
+.sun{position:absolute;left:50%;top:max(59%,500px);width:min(1040px,150vw);margin-left:calc(min(1040px,150vw)/-2);transform-origin:50% 50%}
+html:not(.motion) .sun{display:none}
+.motion .sun path{animation:draw 1.8s var(--out) .15s backwards}
+@keyframes draw{from{stroke-dashoffset:1}}
+.screen{position:relative;width:min(1240px,92vw);margin:48px auto 64px;overflow:hidden;border-radius:4px;border:1px solid var(--line);box-shadow:var(--lift)}
+.screen img{width:100%}
+.motion :is(.hero-text,.now){opacity:calc(1 - var(--a,0));transform:translateY(calc(var(--a,0)*-70px))}
+.motion .sun{transform:rotate(calc(var(--b,0)*80deg)) scale(calc(1 + var(--b,0)*.4));opacity:calc(1 - var(--b,0)*.4)}
+.motion .screen{position:absolute;z-index:2;left:50%;top:calc(50% + 32px);margin:0;width:min(1240px,92vw,(100svh - 120px)*1.6);transform:translate(-50%,calc(-50% + (1 - var(--b,0))*58svh)) rotateX(calc((1 - var(--b,0))*34deg)) scale(calc(.8 + var(--b,0)*.2))}
+@media (max-width:700px),(max-height:779px){.now{display:none}.hero .pin{padding-top:112px}}
+
+/* 2. Words */
+.say{background:#fff}
+.say .pin{display:grid;place-items:center;padding:140px 24px}
+.say p{max-width:1080px;font-size:clamp(28px,4vw,56px);line-height:1.2;font-weight:600;letter-spacing:-.025em;text-wrap:pretty}
+.motion .say .w{opacity:var(--o,.5)}
+
+/* 3. Slides: each one is an app card, its heading over a hairline. The tabs are the app's segmented control. */
+.look{padding:120px 0 100px}
+.look h2{margin-bottom:32px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-block:-4px;padding-block:4px;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:none;width:100%;height:min(680px,100svh - 190px);min-height:440px;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;border:1px solid var(--line);border-radius:4px;background:radial-gradient(circle at 50% 100%,#fff,var(--accent-soft));box-shadow:var(--card)}
+.slide h3{position:relative;z-index:1;display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 24px;font-size:clamp(20px,2vw,26px);line-height:1.2;font-weight:600;letter-spacing:-.02em;background:#fff;border-bottom:1px solid var(--line)}
+.slide h3 .ico{width:22px;height:22px;color:var(--accent)}
+.slide img{position:absolute;left:50%;top:116px;width:min(1060px,90%);max-width:none;border:1px solid var(--line);border-radius:4px;box-shadow:var(--lift);transform:translateX(-50%)}
+.slide.phone img{width:340px}
+.motion .slide img{transition:transform 1.1s var(--out),opacity .7s;transform:translate(-50%,110px) scale(.93);opacity:.35}
+.motion .slide.on img{transform:translateX(-50%);opacity:1}
+.controls{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.tray{display:flex;gap:2px;padding:2px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.tray button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;overflow:hidden;font-size:14px;font-weight:500;white-space:nowrap;color:var(--ink-2);border-radius:4px;transition:color .2s,background-color .2s}
+.tray button:hover{color:var(--ink)}
+.tray button+button{overflow:visible}
+.tray button+button::before{content:"";position:absolute;left:-2px;top:12px;width:1px;height:16px;background:var(--line)}
+.tray [aria-current],.tray [aria-current]:hover{font-weight:600;color:#fff;background:var(--accent)}
+.tray [aria-current]::before,.tray [aria-current]+button::before{visibility:hidden}
+.tray i{position:absolute;inset:auto 10px 4px;height:2px;border-radius:2px;overflow:hidden}
+.tray [aria-current] i{background:rgba(255,255,255,.35)}
+.tray [aria-current] i::after{content:"";display:block;height:100%;background:#fff;transform-origin:0 50%}
+.playing .tray [aria-current] i::after{animation:fill 6s linear}
+@keyframes fill{from{transform:scaleX(0)}}
+.play,.arrows button{display:grid;place-items:center;width:46px;height:46px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:4px}
+.play:hover,.arrows button:not(:disabled):hover{color:var(--ink);background:var(--side)}
+.play svg{fill:currentColor}
+.play .pause,.playing .play .start{display:none}
+.playing .play .pause{display:block}
+
+/* 4. Inward: a day ring for each list */
+.deep{background:var(--paper)}
+.deep-title{padding:22svh 24px 12svh;text-align:center}
+.deep-title h2{max-width:980px;margin-inline:auto}
+.rings,.fill{display:none}
+.rings path{stroke-linecap:round}
+.rings .marks{stroke:var(--accent-mid);stroke-width:11;stroke-dasharray:.14 .86}
+.rings .dot{fill:var(--accent)}
+.stage{display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px;max-width:1200px;margin:0 auto;padding:48px 24px}
+.stage h3{display:flex;align-items:center;gap:.2em;font-size:clamp(46px,6.8vw,100px);line-height:1.05;font-weight:600;letter-spacing:-.035em}
+.stage h3 .ico{width:.62em;height:.62em;stroke-width:1.75;color:var(--accent)}
+.stage p{max-width:400px;margin-top:16px;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--ink-2)}
+.todo{display:flex;gap:12px;width:320px;max-width:100%;padding:14px 16px;font-size:16px;line-height:24px;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:var(--card)}
+.motion .stage .todo{box-shadow:0 0 0 1px var(--family),var(--lift);border-color:transparent}
+.box{flex:none;width:18px;height:18px;margin-top:3px;border:1.5px solid var(--ink-3);border-radius:4px}
+.role{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:13px;line-height:18px;color:var(--ink-3)}
+.role::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--c,var(--family))}
+.motion .rings{display:block;position:absolute;left:68%;top:50%;width:1px;height:1px;overflow:visible}
+.motion .fill{display:block;position:absolute;left:68%;top:50%;width:100px;height:100px;margin:-50px;border-radius:50%;background:var(--accent);transform:scale(var(--fill,0))}
+.motion .stage{position:absolute;inset:0;max-width:none;margin:0;padding:0;display:block}
+.motion .stage>div:first-child{position:absolute;left:max(24px,(100% - 1200px)/2);top:50%;width:min(440px,40%);transform:translateY(calc(-50% + var(--y,0)*90px));opacity:var(--t,0)}
+.motion .stage .todo{position:absolute;left:68%;top:50%;transform:translate(-50%,-50%) scale(var(--z,1));opacity:var(--k,0)}
+
+/* 5. The drag: Today's Time card, Todo's and Schedule */
+.fits{color:#fff;background:var(--accent)}
+.motion .fits{margin-top:-100svh}
+.fits .pin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.2svh,36px);padding:80px 24px 28px}
+.fits h2{text-align:center}
+.desk{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;width:min(1080px,100%);padding:24px;color:var(--ink);background:var(--paper);border-radius:4px;box-shadow:0 24px 64px rgba(6,20,60,.28)}
+.time{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 28px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:var(--card)}
+.time b{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.02em}
+.time b span{font-size:14px;font-weight:400;letter-spacing:0;color:var(--ink-2)}
+.bar{display:grid;grid-template-columns:111fr 195fr 140fr;gap:2px;height:8px}
+.bar i{border-radius:3px;background:var(--accent)}
+.bar i:nth-child(2){background:var(--accent-mid)}.bar i:nth-child(3){background:var(--accent-soft)}
+.motion .bar{clip-path:inset(0 calc((1 - var(--bar-on,1))*100%) 0 0)}
+.tasks{display:grid;gap:6px;align-content:start}
+.col .sh{margin-bottom:8px}
+.tasks li,.fly{display:flex;gap:12px;padding:9px 12px;font-size:14px;line-height:20px;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:var(--card)}
+.tasks .box,.fly .box{margin-top:1px}
+.tasks .role,.fly .role{font-size:12px;line-height:16px}
+.tasks .len{margin-left:auto;font-size:13px;color:var(--ink-3);text-align:right}
+.tasks .at{display:block;color:var(--accent)}
+.hours{position:relative;--h:clamp(38px,6.6svh,64px);height:calc(var(--h)*5 + 2px);padding-left:58px;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:var(--card)}
+.hours li{height:var(--h);border-bottom:1px solid var(--line);border-left:1px solid var(--line);position:relative}
+.hours li:last-child{border-bottom:0}
+.hours li span{position:absolute;right:calc(100% + 10px);top:4px;font-size:12px;white-space:nowrap;color:var(--ink-3)}
+.event{position:absolute;left:62px;right:8px;top:calc(var(--h)*var(--from));height:calc(var(--h)*var(--for) - 2px);padding:3px 8px;overflow:hidden;font-size:13px;line-height:20px;font-weight:600;color:#fff;border-radius:4px;background:var(--c)}
+.event span{font-weight:400}
+.fly{display:none}
+.motion .fly{display:flex;position:absolute;left:0;top:0;z-index:3;margin:0;box-shadow:0 0 0 1px var(--family),0 20px 40px rgba(24,33,44,.24);opacity:var(--fly,0);pointer-events:none}
+.fly>div{height:100%;overflow:hidden}
+.fly svg{position:absolute;right:26px;bottom:-16px}
+.motion .tasks .lift{opacity:var(--src,1)}
+.motion .tasks .at,.motion .event.drop{opacity:var(--set,0)}
+.fits .why{max-width:560px;font-size:17px;line-height:1.45;text-align:center}
+
+/* 6. Scheduler, month to day: the app's own page title and view switch, live, over its four views */
+.chapter{padding-block:140px 60px;text-align:center}
+.chapter h2{max-width:980px;margin-inline:auto}
+.chapter p{margin-top:18px;font-size:clamp(17px,1.5vw,20px);color:var(--ink-2)}
+.view{margin:0}
+.view figcaption b{display:block;font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.view figcaption span{font-size:14px;line-height:20px;color:var(--ink-3)}
+.shot{margin-top:12px;overflow:hidden;border-radius:4px}
+.shot img{width:100%}
+.far .pin{--ar:1.4987;--at:144px;--fw:min(1240px,100vw - 48px,(100svh - var(--at) - 24px)*var(--ar));--hw:max(var(--fw),min(760px,100vw - 48px))}
+html:not(.motion) .far .pin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px;padding:12px max(24px,(100% - 1200px)/2) 100px}
+.motion .far .pin::before,.motion .shot{content:"";position:absolute;left:50%;top:var(--at);width:var(--fw);height:calc(var(--fw)/var(--ar));margin:0 0 0 calc(var(--fw)/-2);border-radius:4px}
+.motion .far .pin::before{background:var(--paper);box-shadow:var(--lift)}
+.motion .shot{opacity:var(--k,0)}
+.motion .shot img{height:100%;transform:scale(var(--z,1));transform-origin:var(--ox,50%) var(--oy,50%);box-shadow:0 0 0 1px var(--line),0 12px 40px rgba(24,33,44,.2);will-change:transform}
+.motion .shot picture{display:block;height:100%}
+.motion .view figcaption{position:absolute;left:calc(50% - var(--hw)/2);top:calc(var(--bar) + 12px);opacity:var(--t,0);transform:translateY(calc(var(--y,0)*16px))}
+.switch{display:none}
+.motion .switch{display:flex;position:absolute;z-index:2;right:calc(50% - var(--hw)/2);top:calc(var(--bar) + 17px)}
+.switch .ico{width:14px;height:14px}
+.switch .short{display:none}
+
+/* 7. Scheduler, when to leave: Today's clock, running back from the appointment over the app's Leave By steps */
+.leave{background:#fff}
+.leave .pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);grid-template-rows:1fr auto auto 1fr;column-gap:64px;padding:88px max(24px,(100% - 1200px)/2) 40px}
+.leave-text{grid-area:2/1}
+.leave-text p{max-width:460px;margin-top:18px;font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:var(--ink-2)}
+.clock{grid-area:3/1;margin-top:clamp(16px,5svh,56px)}
+.clock small{display:block;font-size:16px;line-height:1.4;color:var(--ink-3)}
+.clock b{font-size:clamp(72px,17svh,156px);line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.clock span{font-size:.34em;font-weight:500;letter-spacing:0;color:var(--ink-3)}
+.steps{grid-area:2/2/4/3;align-self:center;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:var(--card)}
+.steps ol{display:grid;gap:4px;margin-top:10px}
+.steps li{display:flex;align-items:center;gap:16px;height:calc(var(--m)*clamp(1.5px,.32svh,2.8px) + 32px);padding:0 12px;color:var(--ink-2);background:#e9f2ef;border:1px dashed #84b6a5;border-radius:4px}
+.steps li b{flex:none;width:72px;font-weight:500;color:var(--ink)}
+.steps li span{margin-left:auto}
+.steps li.appt,.steps li.appt b{font-weight:600;color:#fff}
+.steps li.appt{background:var(--health);border:1px solid var(--health)}
+.steps p{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;font-size:14px;line-height:20px;color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 10px;font-size:13px;font-weight:600;color:#fff;background:var(--ink);border-radius:99px}
+.pill .ico{width:14px;height:14px}
+.motion .steps li{clip-path:inset(calc((1 - var(--r,1))*100%) 0 0 0);opacity:var(--r,1)}
+.motion .steps p{opacity:var(--note,1)}
+
+/* 8. Scheduler, a closer look: the app's sidebar beside its screen */
+.closer{padding:130px 0 120px}
+.closer h2{max-width:900px;margin-bottom:40px}
+.viewer{display:grid;grid-template-columns:320px minmax(0,1fr);border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--side);box-shadow:var(--lift)}
+.lens{position:relative;aspect-ratio:1224/884;overflow:hidden;background:var(--paper)}
+.lens img{position:absolute;inset:0;width:100%;height:100%;max-width:none;transform-origin:0 0;opacity:0;visibility:hidden}
+.lens img.on{opacity:1;visibility:visible}
+.motion .lens img{transition:transform 1.2s var(--out),opacity .5s,visibility .5s}
+.spots{display:grid;align-content:start;gap:2px;padding:16px 12px;border-right:1px solid var(--line)}
+.spots button{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;width:100%;min-height:44px;padding:10px 12px;text-align:left;color:var(--ink-2);border-radius:4px;transition:background-color .3s}
+.spots .ico{width:18px;height:18px;color:var(--ink-3)}
+.spots button:hover{background:#e6eaf0}
+.spots b{font-weight:500}
+.spots span{grid-column:2;display:grid;grid-template-rows:0fr;font-size:14px;line-height:20px}
+.spots em{overflow:hidden;font-style:normal;visibility:hidden}
+.motion .spots span{transition:grid-template-rows .5s var(--out)}
+.spots [aria-pressed=true]{background:#fff;box-shadow:var(--card)}
+.spots [aria-pressed=true] b{color:var(--ink)}
+.spots [aria-pressed=true] .ico{color:var(--accent)}
+.spots [aria-pressed=true] span{grid-template-rows:1fr}
+.spots [aria-pressed=true] em{visibility:visible;padding-top:2px}
+
+/* 9. Cards: each shows a part of the app */
+.kind{padding:120px 0;background:#fff}
+.kind-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px}
+.kind h2{max-width:820px}
+.arrows{display:flex}
+.arrows button+button{margin-left:-1px;border-radius:0 4px 4px 0}
+.arrows button:first-child{border-radius:4px 0 0 4px}
+.arrows button:disabled{color:#a3adb9;cursor:default}
+.card{flex:none;display:flex;flex-direction:column;width:min(400px,82vw);min-height:480px;scroll-snap-align:start;overflow:hidden;border:1px solid var(--line);border-radius:4px;background:#fff;box-shadow:var(--card)}
+.card h3{padding:24px 24px 0;font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.card>p{padding:8px 24px 22px;color:var(--ink-2)}
+.card .art{flex:1;display:grid;align-content:center;gap:8px;padding:24px;background:var(--paper);border-top:1px solid var(--line)}
+.card .todo{width:100%}
+.pick{padding:6px;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 24px rgba(24,33,44,.12)}
+.pick li{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;font-size:15px;border-radius:4px}
+.pick li::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+.pick .chosen{font-weight:500;background:var(--accent-soft)}
+.pick .ico{margin-left:auto;color:var(--accent)}
+.choice{display:flex;gap:8px}
+.choice span{flex:1;padding:8px 0;text-align:center;font-size:14px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:4px}
+.carried{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:13px;line-height:18px;color:var(--warn)}
+.carried .ico{width:13px;height:13px}
+.capture{display:flex;align-items:center;justify-content:center;gap:24px}
+.plus{display:grid;place-items:center;width:104px;height:104px;color:#fff;background:var(--accent);border-radius:26px;box-shadow:0 10px 24px rgba(24,33,44,.2)}
+.plus .ico{width:40px;height:40px}
+.key{display:grid;place-items:center;width:64px;height:64px;font-size:28px;font-weight:500;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:var(--card)}
+.ticks{padding:16px;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:var(--card)}
+.ticks li{display:flex;align-items:center;gap:12px;min-height:42px;font-size:15px;color:var(--ink-3);text-decoration:line-through}
+.ticks li .ico{width:18px;height:18px;padding:3px;stroke-width:4;color:#fff;background:var(--accent);border-radius:4px}
+
+/* 10. About: the screen is the inside of the logo. The view pulls back to show it. */
+.about{color:#fff;background:var(--accent)}
+.about h3{font-size:clamp(34px,4.6vw,64px);line-height:1.08;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+.about .beat p{max-width:420px;margin-top:18px;font-size:clamp(18px,1.6vw,22px);line-height:1.45}
+.core{display:none}
+.lockup b{display:block;font-size:clamp(52px,min(9.4vw,16svh),136px);line-height:1.05;font-weight:600;letter-spacing:-.025em}
+.lockup p{margin-top:12px;font-size:clamp(18px,1.8vw,24px);line-height:1.3}
+html:not(.motion) .about .pin{display:grid;gap:56px;padding:110px max(24px,(100% - 1200px)/2)}
+.motion .about.back{background:var(--paper)}
+.motion .core{display:block;position:absolute;inset:0;width:100%;height:100%}
+.motion .beat{position:absolute;left:max(24px,(100% - 1200px)/2);top:50%;width:min(500px,42%);opacity:var(--t,0);transform:translateY(calc(-50% + var(--y,0)*40px))}
+.motion .lockup{position:absolute;inset:calc(38% + var(--side-px,180px)/2 + 24px) 24px auto;text-align:center;color:var(--ink);opacity:var(--t,0);transform:translateY(calc(var(--y,0)*30px))}
+.motion .lockup p{color:var(--ink-2)}
+/* The task dialog's Details: an icon and a label, then the value */
+.facts{padding-block:100px 120px}
+.facts h2{margin-bottom:40px}
+.facts ul,.folds{background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:var(--card)}
+.facts li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;padding:24px 28px}
+.facts li+li{border-top:1px solid var(--line)}
+.facts h3{display:flex;align-items:center;gap:12px;align-self:start;font-size:17px;line-height:28px;font-weight:500;color:var(--ink-2)}
+.facts h3 .ico{width:18px;height:18px;color:var(--ink-3)}
+.facts p{font-size:18px;line-height:28px}
+
+/* FAQ: the app's folding sections, the arrow first */
+.faq{padding:120px 24px;background:#fff}
+.faq>div{max-width:860px;margin:0 auto}
+.faq h2{margin-bottom:40px}
+details+details{border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 20px;font-size:17px;line-height:1.35;font-weight:600;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary svg{flex-shrink:0;transition:transform .15s}
-details[open] summary svg{transform:rotate(180deg)}
-details p{padding-bottom:20px;font-size:15px;color:var(--ink-2)}
-.closing{padding:96px 24px;background:var(--accent);color:#fff;text-align:center}
-.closing h2{margin:0 auto}
-.closing p{margin-top:16px;font-size:17px;line-height:28px;color:var(--accent-soft)}
-.closing .btn-white{color:var(--accent);border-color:#fff}
-.btn-outline{color:#fff;border-color:var(--accent-mid)}
-.btn-outline:hover{background:rgba(255,255,255,.1)}
-footer{padding:56px 24px 40px}
-footer .cols{display:flex;flex-wrap:wrap;gap:48px}
-footer .about{flex:1 1 280px}
-footer .about p{margin-top:12px;font-size:14px;color:var(--ink-3)}
-footer nav{flex:0 1 160px;display:flex;flex-direction:column;gap:10px;font-size:14px}
-footer nav span{font-weight:600}
-footer nav a{color:var(--ink-2);text-decoration:none}
-footer nav a:hover{color:var(--ink)}
-.copy{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+summary:hover{background:var(--paper)}
+summary .ico{color:var(--ink-3);transform:rotate(-90deg)}
+.motion summary .ico{transition:transform .35s var(--out)}
+details[open] summary .ico{transform:none}
+details p{max-width:720px;padding:0 20px 22px 48px;color:var(--ink-2)}
+
+/* 11. The ring closes */
+.end{background:radial-gradient(circle,#fff,var(--paper) 45%,var(--accent-soft))}
+.end .pin{display:grid;place-items:center;min-height:100svh;padding:80px 24px}
+.end .loop{position:absolute;left:50%;top:calc(50% + 24px);width:min(800px,calc(100svh - 130px));transform:translate(-50%,-50%) rotate(var(--turn,0deg))}
+.end-text{position:relative;max-width:600px;text-align:center}
+.end-text h2{font-size:clamp(34px,4.4vw,60px)}
+.end-text p{margin:16px auto 24px;max-width:380px;font-size:18px;line-height:1.45;color:var(--ink-2)}
+footer{padding-block:28px;font-size:14px;color:var(--ink-3);background:var(--side);border-top:1px solid var(--line)}
+footer>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+footer a{display:flex;align-items:center;min-height:32px;color:var(--ink-2);text-decoration:none}
+footer a:hover{color:var(--ink)}
+
 @media (max-width:900px){
-.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}
-.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
-.day{grid-template-columns:minmax(0,1fr);padding:16px}
-.day>img{max-width:min(420px,100%)}
+.viewer{grid-template-columns:minmax(0,1fr)}
+.viewer .lens{order:-1;border-bottom:1px solid var(--line)}
+.spots{border-right:0}
+.leave .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:none;align-content:center;gap:clamp(12px,2.4svh,26px);padding:72px 24px 20px}
+.leave-text,.clock,.steps{grid-area:auto}
+.clock{margin-top:0}
+.clock b{font-size:clamp(60px,11svh,112px)}
+.steps{align-self:auto;padding:14px}
+.steps li{height:calc(var(--m)*clamp(1px,.18svh,2px) + 30px)}
+.motion .rings,.motion .fill,.motion .stage .todo{left:50%;top:34%}
+.motion .stage>div:first-child{left:24px;right:24px;top:auto;bottom:9svh;width:auto;text-align:center;transform:translateY(calc(var(--y,0)*70px))}
+.motion .stage h3{justify-content:center}
+.motion .stage p{margin-inline:auto}
+.motion .beat{left:24px;right:24px;top:auto;bottom:8svh;width:auto;text-align:center;transform:translateY(calc(var(--y,0)*40px))}
+.motion .about .beat p{margin-inline:auto}
+.motion .stage .todo{width:248px}
+html:not(.motion) .stage{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:700px){
-.links{display:none}
-.top nav{padding:0 16px;gap:16px}
-.hero{padding:56px 16px 0;background-position:center calc(280px - 1800px)}
-h1{font-size:36px;line-height:42px;letter-spacing:-1px}
-.lead{font-size:17px;line-height:27px}
-h2{font-size:28px;line-height:34px}
-.sec{padding:64px 16px}
-.closing{padding:64px 16px}
-.hero .shot{margin-top:40px;max-width:358px}
-.ctas .btn{flex:1 1 100%}
-.ladder,.grid4{grid-template-columns:minmax(0,1fr)}
-footer{padding:48px 16px 32px}
+.hero .pin{padding-top:96px}
+.sun{top:max(62%,520px)}
+.screen{width:min(300px,78vw)}
+.motion .screen{width:min(340px,82vw,(100svh - 96px)*.45);transform:translate(-50%,calc(-50% + (1 - var(--b,0))*66svh)) rotateX(calc((1 - var(--b,0))*30deg)) scale(calc(.84 + var(--b,0)*.16))}
+.look,.kind,.closer{padding-block:80px}
+.look h2,.closer h2,.kind-head{margin-bottom:24px}
+.slide{height:500px}
+.slide h3{padding:12px 16px}
+.slide img{top:96px;left:16px;width:720px;transform:none}
+.slide.phone img{left:50%;width:250px;transform:translateX(-50%)}
+.motion .slide:not(.phone) img{transform:translateY(90px)}
+.motion .slide.on:not(.phone) img{transform:none}
+.dots span{display:none}
+.dots button{width:46px;padding:0}
+.dots .ico{width:18px;height:18px}
+.desk{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}
+.time{grid-template-columns:minmax(0,1fr)}
+.time b{font-size:18px;line-height:24px}
+.col .sh{display:none}
+.tasks li:nth-child(n+4){display:none}
+.tasks li,.fly{padding:7px 10px}
+.hours{--h:38px}
+.hours li span{top:1px}
+.event{padding-block:0;line-height:17px;font-size:12px}
+.fits .pin{padding:68px 16px 16px;gap:14px}
+.fits .why{font-size:15px}
+.chapter{padding-block:80px 36px}
+.far .pin{--ar:.6436;--at:184px;--fw:min(100vw - 32px,(100svh - var(--at) - 16px)*var(--ar));--hw:calc(100vw - 32px)}
+html:not(.motion) .far .pin{gap:32px 16px}
+html:not(.motion) .view figcaption b{font-size:17px;line-height:24px;white-space:normal}
+.motion .view figcaption{top:calc(var(--bar) + 10px)}
+.motion .switch{left:16px;right:16px;top:calc(var(--bar) + 72px)}
+.switch button{flex:auto;padding:0 6px}
+.switch .long{display:none}
+.switch .short{display:inline}
+.steps li{gap:12px;padding:0 10px}
+.arrows{display:none}
+.card{min-height:440px}
+.faq,.facts{padding-block:80px}
+.facts h2,.faq h2{margin-bottom:24px}
+.facts li{grid-template-columns:minmax(0,1fr);padding:20px}
+.facts p{font-size:16px;line-height:26px}
+summary{padding-inline:14px}
+details p{padding:0 14px 20px 42px}
+.end .loop{width:150vw;max-width:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary svg{transition:none}}
+@media (max-width:359px){.switch .ico{display:none}.steps li{gap:8px;font-size:14px}.steps li b{width:60px}}
+/* Short windows: the pinned day scene has to fit */
+@media (max-height:779px){
+.fits .pin{padding-block:72px 12px;gap:12px}
+.fits h2{font-size:clamp(26px,3.6vw,44px)}
+.fits .why{max-width:none;font-size:15px}
+.desk{padding:14px;gap:10px 20px}
+.time{padding-block:6px}
+.col .sh{display:none}
+.hours{--h:clamp(32px,6.2svh,56px)}
+}
+@media (max-height:720px) and (max-width:900px){
+.leave-text p{display:none}
+.leave .pin{gap:8px;padding:64px 16px 8px}
+.leave h2{font-size:30px}
+.clock b{font-size:52px}
+.steps{padding:10px 12px}
+.steps ol{margin-top:8px}
+.steps li{height:calc(var(--m)*1px + 28px)}
+.steps p{margin-top:8px}
+}
+@media (max-height:720px) and (max-width:700px){
+.fits .pin{padding-top:64px}
+.desk{padding:10px;gap:8px}
+.tasks li:nth-child(n+3){display:none}
+.hours{--h:34px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
-<nav class="wrap" aria-label="Main">
-<a class="brand" href="/" aria-label="Daycleus home">
-<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2c5bc4"/><path d="M12 5.5a6.5 6.5 0 1 1-6.5 6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.3" fill="#fff"/></svg>Daycleus</a>
-<div class="links"><a href="#method">The method</a><a href="#features">Features</a><a href="#faq">FAQ</a></div>
-<div class="end"><a class="btn btn-sm btn-ghost" href="https://app.daycleus.com/login">Sign in</a><a class="btn btn-sm btn-primary" href="https://app.daycleus.com/signup">Get started</a></div>
-</nav>
+<div class="wrap head">
+<a class="brand" href="#top"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2c5bc4"/><path d="M12 5.5a6.5 6.5 0 1 1-6.5 6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.3" fill="#fff"/></svg>Daycleus</a>
+<nav class="links" aria-label="Main"><i class="mark" aria-hidden="true"></i><a href="#look"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg>Features</a><a href="#method"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>Method</a><a href="#scheduler"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M16 2v3M3 9h18M8 2v3M17 13h-6M13 17H7M7 13h.01M17 17h.01"/></svg>Scheduler</a><a href="#about"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/><circle cx="12" cy="12" r="2.5"/></svg>About</a><a href="#faq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>FAQ</a></nav>
+<div class="acts"><a class="btn white signin" href="https://app.daycleus.com/login">Sign in</a><a class="btn main go" href="https://app.daycleus.com/signup">Get started</a><button class="burger" type="button" popovertarget="menu" aria-label="Open menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
+</div>
 </header>
+<div id="menu" class="menu" popover role="dialog" aria-label="Menu">
+<div class="menu-top"><a class="brand" href="#top"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2c5bc4"/><path d="M12 5.5a6.5 6.5 0 1 1-6.5 6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.3" fill="#fff"/></svg>Daycleus</a><button class="burger" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<nav aria-label="Menu"><a href="#look" style="--i:0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg>Features</a><a href="#method" style="--i:1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>Method</a><a href="#scheduler" style="--i:2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M16 2v3M3 9h18M8 2v3M17 13h-6M13 17H7M7 13h.01M17 17h.01"/></svg>Scheduler</a><a href="#about" style="--i:3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/><circle cx="12" cy="12" r="2.5"/></svg>About</a><a href="#faq" style="--i:4"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>FAQ</a></nav>
+<div class="menu-end" style="--i:5"><a class="btn main" href="https://app.daycleus.com/signup">Create your account</a><a class="btn white" href="https://app.daycleus.com/login">Sign in</a></div>
+</div>
 
-<main>
-<section class="hero">
-<p class="pill">Strategic Visions and Strategic Time Management</p>
+<main id="top">
+<section class="scene hero" data-scene="hero" style="--len:2.4">
+<div class="pin">
+<svg class="sun dial" viewBox="0 0 1000 1000" aria-hidden="true"><g transform="rotate(22 500 500)"><circle class="track-ring" cx="500" cy="500" r="408"/><path pathLength="1" d="M500 40a460 460 0 1 1-460 460"/><circle class="marks" cx="500" cy="500" r="488" pathLength="96"/><circle class="dot" cx="174.7" cy="174.7" r="14"/></g></svg>
+<div class="now wrap" aria-hidden="true" hidden><div><span></span><b></b></div><div>Now<b></b></div></div>
+<div class="hero-text">
 <h1>From your lifelong vision to what you do today.</h1>
-<p class="lead">Daycleus is a planner built on one simple idea: every task should serve something you care about. Write the life you want, break it into this year, this month and this week, and wake up knowing exactly why today matters.</p>
-<div class="ctas">
-<a class="btn btn-primary" href="https://app.daycleus.com/signup">Create your account <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-<a class="btn btn-white" href="https://app.daycleus.com/login">Try the demo</a>
+<p>A planner built on one simple idea: every task should serve something you care about.</p>
+<div class="ctas"><a class="btn main" href="https://app.daycleus.com/signup">Create your account</a><a class="btn white" href="https://app.daycleus.com/login">Try the demo</a></div>
 </div>
-<p class="note">The demo is a private sample account, deleted after a week.</p>
-<div class="shot">
-<picture>
-<source media="(max-width:700px)" srcset="/img/today-phone.webp" width="716" height="1056">
-<img src="/img/today.webp" width="1440" height="900" alt="The Today screen: the time left in the day, today's to-dos and the day's schedule" fetchpriority="high">
-</picture>
+<div class="screen"><picture><source media="(max-width:700px)" srcset="/img/phone.webp" width="780" height="1688"><img src="/img/today-screen.webp" width="2880" height="1800" fetchpriority="high" alt="Alex Morgan's Today screen: the time left in the day, the to-dos and the schedule"></picture></div>
 </div>
 </section>
 
-<section id="method" class="sec white">
-<div class="wrap">
-<p class="eyebrow">The method</p>
-<h2>One plan, from a lifetime down to today.</h2>
-<p class="sub">Most to-do apps start with the task. Daycleus starts with the person: the roles you play, such as parent, friend or professional, and what you want each of them to become. Then each list holds a shorter stretch of time, and every to-do sits on the list where it belongs.</p>
-<ol class="ladder">
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2c5bc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><h3>Vision</h3><p>The life you want, written role by role, with what each should look like in five years and in one.</p></li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5f6a77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><h3>Master</h3><p>Everything worth doing one day, but not this year.</p></li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5f6a77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg><h3>Year</h3><p>What this year is for, chosen in a yearly plan.</p></li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5f6a77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><h3>Month</h3><p>The part of the year you'll move this month.</p></li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5f6a77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg><h3>Week</h3><p>Planned each weekend, a few to-dos for each role.</p></li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><h3>Today</h3><p>What you'll do today, with time set aside for it.</p></li>
-</ol>
+<section class="scene say" data-scene="words" style="--len:2.2">
+<div class="pin"><p>Most to-do apps start with the task. Daycleus starts with the person: the roles you play, such as parent, friend or professional, and what you want each of them to become.</p></div>
+</section>
+
+<section id="look" data-nav="look" class="look" aria-roledescription="carousel" aria-labelledby="look-title">
+<h2 id="look-title" class="wrap">Look inside.</h2>
+<div class="track" tabindex="0" role="group" aria-label="Slides">
+<article class="slide on"><h3 data-tab="To-Do Lists"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg>Every list on one board, far to near.</h3><img src="/img/board.webp" width="2448" height="1400" decoding="async" alt="Master, Year, Month, Week and Today side by side"></article>
+<article class="slide"><h3 data-tab="Break down"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12h-8M21 6H8M21 18h-8M3 6v4c0 1.1.9 2 2 2h3M3 10v6c0 1.1.9 2 2 2h3"/></svg>Big goals become this week's steps.</h3><img src="/img/task-dialog.webp" width="2132" height="1288" decoding="async" alt="Open a savings pot for the holiday, with its steps and the parts broken down onto Today and Week"></article>
+<article class="slide"><h3 data-tab="Plan"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/></svg>A weekly plan in a few quiet minutes.</h3><img src="/img/plan-week.webp" width="2288" height="1640" decoding="async" alt="Planning the week, step four of seven: take each to-do whole or break it down"></article>
+<article class="slide"><h3 data-tab="Appointments"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>Offer someone a time that fits.</h3><img src="/img/give.webp" width="2448" height="1768" decoding="async" alt="Giving Sara an appointment: the Scheduler marks the times that fit across two weeks"></article>
+<article class="slide phone"><h3 data-tab="Phone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>On your desk and in your pocket.</h3><img src="/img/phone.webp" width="780" height="1688" decoding="async" alt="Today on a phone"></article>
+</div>
+<div class="controls" hidden>
+<div class="dots tray" role="group" aria-label="Choose a slide"></div>
+<button class="play" type="button"><svg class="start" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l10.5-6.5z"/></svg><svg class="pause" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h3.5v13H5zM11.5 3.5H15v13h-3.5z"/></svg></button>
 </div>
 </section>
 
-<div id="features">
-<section class="sec feature">
-<div class="wrap">
-<p class="eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>To-Do Lists</p>
-<h2>Every list on one board, far to near.</h2>
-<p class="sub">Master, Year, Month, Week and Today side by side. Drag a to-do closer when its time comes. Point at one and the whole chain it belongs to lights up, from the big goal to today's step.</p>
-<div class="shot"><img src="/img/lists.webp" width="1440" height="720" alt="The To-Do Lists board with Master, Year, Month, Week and Today side by side" loading="lazy" decoding="async"></div>
+<div id="method" data-nav="method" class="deep" >
+<div class="deep-title"><h2>One goal, from a lifetime down to today.</h2></div>
+<section class="scene inward" data-scene="rings" style="--len:7" aria-label="The method, from Vision to Today">
+<div class="pin">
+<svg class="rings" fill="none" aria-hidden="true"></svg>
+<div class="stage"><div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>Vision</h3><p>The life you want, written role by role, with what each should look like in five years and in one.</p></div><div class="todo"><div>A family holiday together before the summer<div class="role">Family</div></div></div></div>
+<div class="stage"><div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Year</h3><p>What this year is for. Everything worth doing one day, but not this year, waits on Master.</p></div><div class="todo"><span class="box"></span><div>Take the family on a summer holiday<div class="role">Family</div></div></div></div>
+<div class="stage"><div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3M16 2v3M3 9h18"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>Month</h3><p>The part of the year you'll move this month.</p></div><div class="todo"><span class="box"></span><div>Open a savings pot for the holiday<div class="role">Family</div></div></div></div>
+<div class="stage"><div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3M16 2v3M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>Week</h3><p>Planned each weekend, a few to-dos for each role.</p></div><div class="todo"><span class="box"></span><div>Compare holiday prices<div class="role">Family</div></div></div></div>
+<div class="stage"><div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Today</h3><p>What you'll do today, with time set aside for it.</p></div><div class="todo"><span class="box"></span><div>Ask the bank about savings rates<div class="role">Family</div></div></div></div>
+<div class="fill" aria-hidden="true"></div>
 </div>
 </section>
-
-<section class="sec feature">
-<div class="wrap">
-<p class="eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-8"/><path d="M21 6H8"/><path d="M21 18h-8"/><path d="M3 6v4c0 1.1.9 2 2 2h3"/><path d="M3 10v6c0 1.1.9 2 2 2h3"/></svg>Break down</p>
-<h2>Big goals become this week's steps.</h2>
-<p class="sub">Break a to-do on Month into parts for Week and Today, and each part keeps its role and its reason. Add a checklist of steps for the small things. When everything inside is done, Daycleus tells you, and you decide when it's finished.</p>
-<div class="shot"><img src="/img/dialog.webp" width="1140" height="700" alt="A to-do with its steps and the parts broken down onto Week and Today" loading="lazy" decoding="async"></div>
 </div>
-</section>
 
-<section class="sec feature">
-<div class="wrap">
-<p class="eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Your day</p>
+<section data-nav="method" class="scene fits" data-scene="day"  style="--len:3.2">
+<div class="pin">
 <h2>A day that actually fits.</h2>
-<p class="sub">Today's to-dos sit beside your schedule. Drag one onto the calendar to give it time. The Time card shows what's left of your day, split into appointments, tasks and open time, and warns you before you plan more than fits.</p>
-<div class="day">
-<div class="stack">
-<img src="/img/timecard.webp" width="756" height="208" alt="The Time card: 11 hours 55 minutes left, split into appointments, tasks and open time" loading="lazy" decoding="async">
-<img src="/img/todos.webp" width="756" height="490" alt="Today's to-dos, each with its role, due date, time and length" loading="lazy" decoding="async">
+<div class="desk">
+<div class="time"><b>7 Hr 26 Min <span>left in your day</span></b><div class="bar" role="img" aria-label="Appointments 1 hour 51 minutes, tasks 3 hours 15 minutes, open 2 hours 20 minutes"><i></i><i></i><i></i></div></div>
+<div class="col"><div class="sh">Todo's <span class="n">4</span></div>
+<ul class="tasks">
+<li class="lift"><span class="box"></span><div>Call my parents<div class="role">Family</div></div><span class="len">30m<span class="at">7:00 PM</span></span></li>
+<li><span class="box"></span><div>Reply to customer messages<div class="role" style="--c:var(--professional)">Professional</div></div><span class="len">30m</span></li>
+<li><span class="box"></span><div>Plan the week's meals and order groceries<div class="role">Family</div></div><span class="len">45m</span></li>
+<li><span class="box"></span><div>Review the team's pull requests<div class="role" style="--c:var(--professional)">Professional</div></div><span class="len">1h 30m</span></li>
+</ul></div>
+<div class="col"><div class="sh">Schedule</div>
+<div class="hours">
+<ol aria-hidden="true"><li><span>5 PM</span></li><li><span>6 PM</span></li><li><span>7 PM</span></li><li><span>8 PM</span></li><li><span>9 PM</span></li></ol>
+<div class="event drop" style="--from:2;--for:.5;--c:var(--family)">Call my parents <span>7:00 PM</span></div>
+<div class="event" style="--from:2.75;--for:1;--c:var(--health)">Gym <span>7:45 PM – 8:45 PM</span></div>
+</div></div>
+<div class="fly" aria-hidden="true"><span class="box"></span><div>Call my parents<div class="role">Family</div></div><svg width="26" height="30" viewBox="0 0 26 30"><path d="M3 2v21l5.6-5.2 3.7 8.6 4.2-1.8-3.7-8.4h7.7z" fill="#18212c" stroke="#fff" stroke-width="2"/></svg></div>
 </div>
-<img src="/img/schedule.webp" width="420" height="720" alt="The day's schedule with meetings and to-dos given time" loading="lazy" decoding="async">
+<p class="why">Drag a to-do onto your schedule to give it time. Daycleus warns you before you plan more than fits.</p>
+</div>
+</section>
+
+<div id="scheduler" data-nav="scheduler" class="chapter wrap"><h2>From the whole month to this one day.</h2><p>One Scheduler, four views, each closer than the last.</p></div>
+
+<section data-nav="scheduler" class="scene far" data-scene="far" style="--len:5.5" aria-label="The Scheduler's four views">
+<div class="pin">
+<figure class="view"><figcaption><b>December 2026</b><span>See the month take shape</span></figcaption><div class="shot"><picture><source media="(max-width:700px)" srcset="/img/cal-month-phone.webp" width="780" height="1212"><img src="/img/cal-month.webp" width="2368" height="1580" loading="lazy" decoding="async" alt="Month: appointments, days away and the open time each day"></picture></div></figure>
+<figure class="view"><figcaption><b>30 Nov – 13 Dec</b><span>Look two weeks ahead</span></figcaption><div class="shot"><picture><source media="(max-width:700px)" srcset="/img/cal-two-weeks-phone.webp" width="780" height="1212"><img src="/img/cal-two-weeks.webp" width="2368" height="1580" loading="lazy" decoding="async" alt="Two Weeks: this week and next week side by side, with Notes under each"></picture></div></figure>
+<figure class="view"><figcaption><b>30 Nov – 6 Dec</b><span>Settle into this week</span></figcaption><div class="shot"><picture><source media="(max-width:700px)" srcset="/img/cal-week-phone.webp" width="780" height="1212"><img src="/img/cal-week.webp" width="2368" height="1580" loading="lazy" decoding="async" alt="Week: Monday to Sunday, with Notes beside it"></picture></div></figure>
+<figure class="view"><figcaption><b>Monday 30 November</b><span>Arrive at today</span></figcaption><div class="shot"><picture><source media="(max-width:700px)" srcset="/img/cal-day-phone.webp" width="780" height="1212"><img src="/img/cal-day.webp" width="2368" height="1580" loading="lazy" decoding="async" alt="Day: Leave by 2:25 PM, just before the dentist at 3"></picture></div></figure>
+<div class="switch tray" role="group" aria-label="Scheduler view"><button type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Month</button><button type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span><span class="long">Two</span><span class="short">2</span> Weeks</span></button><button type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18M15 3v18"/></svg>Week</button><button type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="12" height="20" x="6" y="2" rx="2"/><path d="M10 7h4M10 11h4"/></svg>Day</button></div>
+</div>
+</section>
+
+<section data-nav="scheduler" class="scene leave" data-scene="leave"  style="--len:3.6">
+<div class="pin">
+<div class="leave-text"><h2>Know when to leave.</h2><p>Daycleus works back from the appointment: a buffer for delays you can expect, the drive, then getting ready.</p></div>
+<div class="clock" aria-hidden="true"><small>Leave by</small><b><i style="font-style:normal">2:25</i> <span>PM</span></b></div>
+<div class="steps">
+<div class="sh">Leave By</div>
+<ol>
+<li style="--m:10"><b>2:15 PM</b>Get ready<span>10m</span></li>
+<li style="--m:20"><b>2:25 PM</b>Drive to the clinic<span>20m</span></li>
+<li style="--m:15"><b>2:45 PM</b>Buffer for traffic<span>15m</span></li>
+<li class="appt" style="--m:40"><b>3:00 PM</b>Dentist<span>1h</span></li>
+</ol>
+<p><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Leave by 2:25 PM</span> A reminder comes at 2:15 PM, when it's time to get ready.</p>
 </div>
 </div>
 </section>
 
-<section class="sec feature">
+<section data-nav="scheduler" class="closer">
 <div class="wrap">
-<p class="eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Plan</p>
-<h2>A weekly plan in a few quiet minutes.</h2>
-<p class="sub">Plan walks you through the same steps every week, month and year: look back at what's left over, look up at the list above, and take each to-do whole or break off this week's part. Nothing rolls over by itself, so nothing piles up unseen.</p>
-<div class="shot"><img src="/img/plan.webp" width="1440" height="720" alt="Planning the week: each to-do on Month, taken whole or broken down" loading="lazy" decoding="async"></div>
+<h2>Now look closer.</h2>
+<div class="viewer">
+<!-- data-at: centre x, centre y (0 to 1 of the picture), zoom -->
+<div class="spots">
+<button type="button" aria-pressed="true" data-img="week" data-at=".5,.5,1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18M15 3v18"/></svg><b>The whole week</b><span><em>Appointments and to-dos together. Each colour is a role.</em></span></button>
+<button type="button" aria-pressed="false" data-img="week" data-at=".3,.11,2.1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>Open time</b><span><em>See how much of each day is still open.</em></span></button>
+<button type="button" aria-pressed="false" data-img="week" data-at=".83,.27,2.2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4M2 6h4M2 10h4M2 14h4M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg><b>Notes</b><span><em>The place, the contact and what to ask, beside the day.</em></span></button>
+<button type="button" aria-pressed="false" data-img="give" data-at=".26,.27,1.9"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><b>Give a time that fits</b><span><em>Say how long someone needs, and see the times that fit.</em></span></button>
+<button type="button" aria-pressed="false" data-img="appointment" data-at=".7,.55,1.01"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><b>Book beside the day</b><span><em>The form sits next to the day, so you know the time is free.</em></span></button>
+<button type="button" aria-pressed="false" data-img="back" data-at=".7,.1,1.01"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2"/></svg><b>Look back</b><span><em>Find a past week by a name, a place or a day.</em></span></button>
+</div>
+<div class="lens">
+<img class="on" data-name="week" src="/img/scheduler.webp" width="3672" height="2652" loading="lazy" decoding="async" alt="The Scheduler for 30 November to 6 December, with Notes beside the week">
+<img data-name="give" src="/img/give.webp" width="2448" height="1768" loading="lazy" decoding="async" alt="Giving Sara an hour and a half: times marked Fits, with Tuesday at 9 AM chosen">
+<img data-name="appointment" src="/img/appointment.webp" width="2296" height="1658" loading="lazy" decoding="async" alt="A new appointment with the accountant, marked Free, beside the day it's on">
+<img data-name="back" src="/img/look-back.webp" width="2448" height="1768" loading="lazy" decoding="async" alt="Look Back: past weeks as small coloured pictures, with a search box">
+</div>
+</div>
 </div>
 </section>
-</div>
 
-<section class="sec white">
-<div class="wrap">
-<h2>Built to keep you honest, kindly.</h2>
-<div class="grid4">
-<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2c5bc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Every to-do serves a role</h3><p>Filter by Family or Work and see only what moves that part of your life.</p></div>
-<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2c5bc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><h3>Nothing rolls over silently</h3><p>Unfinished to-dos wait for you in Plan: do it today, move it to the week, or let it go.</p></div>
-<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2c5bc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 11h8"/><path d="M8 7h6"/></svg><h3>Capture now, decide later</h3><p>Press N anywhere to jot a thought into GK Book, then file it onto the right list when you plan.</p></div>
-<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2c5bc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><h3>On your desk and in your pocket</h3><p>The same plan in your browser on a computer, tablet or phone.</p></div>
-</div>
+<section class="kind" aria-labelledby="kind-title">
+<div class="kind-head wrap"><h2 id="kind-title">Built to keep you honest, kindly.</h2>
+<div class="arrows" hidden><button type="button" aria-label="Previous cards"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" aria-label="Next cards"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+<div class="track" tabindex="0" role="group" aria-label="Cards">
+<article class="card"><h3>Every to-do serves a role.</h3><p>Filter by one and see only what moves that part of your life.</p><div class="art"><ul class="pick"><li style="--c:var(--professional)">Professional</li><li class="chosen" style="--c:var(--family)">Family<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></li><li style="--c:var(--health)">Health</li><li style="--c:var(--self)">Self</li><li style="--c:var(--community)">Community</li></ul></div></article>
+<article class="card"><h3>Nothing rolls over silently.</h3><p>Unfinished to-dos wait for you in Plan. You decide what happens to each one.</p><div class="art"><div class="todo"><span class="box"></span><div>Send the monthly report to my manager<div class="role" style="--c:var(--professional)">Professional</div><div class="carried"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/></svg>Carried 2×</div></div></div><div class="choice"><span>Today</span><span>Week</span><span>Drop</span></div></div></article>
+<article class="card"><h3>Capture now, decide later.</h3><p>Press N anywhere to jot a thought into GK Book, then file it when you plan.</p><div class="art"><div class="capture" aria-hidden="true"><span class="key">N</span><span class="plus"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span></div></div></article>
+<article class="card"><h3>You say when it's finished.</h3><p>When everything inside a to-do is done, Daycleus tells you. The last tick is yours.</p><div class="art"><div class="ticks"><div class="sh"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>Steps <span class="n">3/3</span></div><ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Work out what the holiday will cost</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pick a savings account</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Set up a monthly transfer</li></ul></div></div></article>
 </div>
 </section>
 
-<section id="faq" class="sec">
-<div class="faq">
+<section id="about" data-nav="about" class="scene about" data-scene="about"  style="--len:5.5" aria-labelledby="about-title">
+<div class="pin">
+<svg class="core" aria-hidden="true"><rect fill="#2c5bc4"/><path pathLength="1" d="M0-100A100 100 0 1 1-100 0" fill="none" stroke="#fff" stroke-width="33.85" stroke-linecap="round"/><circle fill="#fff"/></svg>
+<div class="beat"><h2 id="about-title">The idea behind Daycleus.</h2><p>Every task should serve something you care about.</p></div>
+<div class="beat"><h3>First, your core.</h3><p>The life you want, written role by role.</p></div>
+<div class="beat"><h3>Then, your day.</h3><p>Your to-dos and your time, arranged around what matters.</p></div>
+<div class="lockup"><b>Daycleus</b><p>Your day, around its core.</p></div>
+</div>
+</section>
+
+<section data-nav="about" class="scene say" data-scene="words" style="--len:2.2">
+<div class="pin"><p>Daycleus connects the life you want with what you do today. Start with a vision for each of your roles, then bring it closer: this year, this month, this week, now.</p></div>
+</section>
+
+<section data-nav="about" class="facts wrap">
+<h2>Made around your life.</h2>
+<ul>
+<li><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Who it's for</h3><p>Anyone with more than one role to play, whatever their work. Parent, friend and professional all share one plan.</p></li>
+<li><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>What we believe</h3><p>Nothing should roll over unseen. You decide what to do today, what can wait until this week and what to let go.</p></li>
+<li><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>How to start</h3><p>Begin with Today, like any planner. When you're ready, write your vision for one role and let Plan walk you through your first week.</p></li>
+<li><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>Where it works</h3><p>In your browser, on a computer, tablet or phone. Apps for Android and iPhone are planned.</p></li>
+</ul>
+</section>
+
+<section id="faq" data-nav="faq" class="faq"><div>
 <h2>Questions</h2>
-<div class="list">
-<details open><summary>Do I need to know the method first?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5f6a77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>No. Start with Today like any planner. When you're ready, write your vision for one role and let Plan walk you through your first week.</p></details>
-<details><summary>What happens to the to-dos I don't finish?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5f6a77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>They wait in Plan, never quietly moved onto tomorrow. You choose for each one: today, this week, or drop it.</p></details>
-<details><summary>Does it work on my phone?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5f6a77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes, in your phone's browser, with the same plan as on your computer. Apps for Android and iPhone are planned.</p></details>
-<details><summary>What is the GK Book?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5f6a77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>The place for anything that crosses your mind. Capture it in a second, then file it onto Master, Year, Month, Week or Today when you plan.</p></details>
-<details><summary>Can I try it before signing up?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5f6a77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. Try the demo opens a private account filled with sample plans. It's deleted after a week.</p></details>
+<div class="folds">
+<details open><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Do I need to know the method first?</summary><p>No. Start with Today like any planner. When you're ready, write your vision for one role and let Plan walk you through your first week.</p></details>
+<details><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>What happens to the to-dos I don't finish?</summary><p>They wait in Plan, never quietly moved onto tomorrow. You choose for each one: today, this week, or drop it.</p></details>
+<details><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Does it work on my phone?</summary><p>Yes, in your phone's browser, with the same plan as on your computer. Apps for Android and iPhone are planned.</p></details>
+<details><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>What is the GK Book?</summary><p>The place for anything that crosses your mind. Capture it in a second, then file it onto Master, Year, Month, Week or Today when you plan.</p></details>
+<details><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Can I try it before signing up?</summary><p>Yes. Try the demo opens a private account filled with sample plans. It's deleted after a week.</p></details>
 </div>
-</div>
-</section>
+</div></section>
 
-<section class="closing">
-<h2>Know why today matters.</h2>
-<p>Write your vision once. Daycleus keeps it in sight every day.</p>
-<div class="ctas">
-<a class="btn btn-white" href="https://app.daycleus.com/signup">Create your account</a>
-<a class="btn btn-outline" href="https://app.daycleus.com/login">Try the demo</a>
+<section class="scene end" data-scene="end" style="--len:1.8">
+<div class="pin">
+<svg class="loop dial" viewBox="0 0 1000 1000" aria-hidden="true"><g transform="rotate(0 500 500)"><circle class="track-ring" cx="500" cy="500" r="408"/><path pathLength="1" d="M500 40a460 460 0 1 1-460 460"/><circle class="marks" cx="500" cy="500" r="488" pathLength="96"/><circle class="dot" cx="174.7" cy="174.7" r="14"/></g></svg>
+<div class="end-text"><h2>Know why today matters.</h2><p>Write your vision once. Daycleus keeps it in sight every day.</p><div class="ctas"><a class="btn main" href="https://app.daycleus.com/signup">Create your account</a><a class="btn white" href="https://app.daycleus.com/login">Try the demo</a></div></div>
 </div>
 </section>
 </main>
 
-<footer>
-<div class="wrap">
-<div class="cols">
-<div class="about">
-<a class="brand" href="/"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2c5bc4"/><path d="M12 5.5a6.5 6.5 0 1 1-6.5 6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.3" fill="#fff"/></svg>Daycleus</a>
-<p>From your lifelong vision to what you do today.</p>
-</div>
-<nav aria-label="Footer"><span>Product</span><a href="#method">The method</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="https://app.daycleus.com/login">Sign in</a></nav>
-</div>
-<p class="copy">© 2026 Daycleus</p>
-</div>
-</footer>
+<footer class="wrap"><div><span>© 2026 Daycleus</span><nav aria-label="Footer"><a href="#look">Features</a><a href="#method">Method</a><a href="#scheduler">Scheduler</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="https://app.daycleus.com/login">Sign in</a></nav></div></footer>
+
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const span = (p, a, b) => clamp((p - a) / (b - a));
+const ease = t => t * t * (3 - 2 * t);
+const set = (el, vars) => { for (const k in vars) el.style.setProperty('--' + k, vars[k]); };
+
+// Reduced motion and very short windows get the plain page: every scene unpinned, everything visible.
+const calm = matchMedia('(prefers-reduced-motion: reduce), (max-height: 599px)');
+
+// Word scenes: one span per word
+$$('.say p').forEach(p => { p.innerHTML = p.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); });
+
+// Scene 4: one ring per list, drawn as the logo's three-quarter ring
+const rings = $('.rings'), stages = $$('.stage');
+rings.innerHTML = stages.map(() => '<g><path d="M0-1A1 1 0 1 1-1 0" vector-effect="non-scaling-stroke"/><circle class="marks" pathLength="96"/><circle class="dot" r="9"/></g>').join('');
+
+// Scheduler views: where each one is entered from the last (centre x, centre y, zoom), on wide screens and on phones
+const views = $$('.view'), tabs = $$('.switch button');
+const doors = [[.29, .2, 2.2], [.247, .5, 2], [.09, .5, 3]], phoneDoors = [[.3, .15, 1.9], [.3, .3, 1.9], [.2, .15, 1.9]];
+const FAR = [.04, .94], REST = .35; // the stretch of scroll that moves, and how long each view holds still
+
+const draw = {
+  far(el, p) {
+    const last = views.length - 1, q = span(p, ...FAR) * last, n = Math.floor(q), s = n + ease(span(q - n, REST, 1));
+    const from = innerWidth <= 700 ? phoneDoors : doors;
+    views.forEach((view, i) => {
+      const d = clamp(s - i, -1, 1), [x, y, z] = from[d < 0 ? i - 1 : Math.min(i, last - 1)];
+      // The fixed point that keeps the next view exactly inside its door while both grow
+      const pin = c => clamp(c - .5 / z, 0, 1 - 1 / z) / (1 - 1 / z) * 100 + '%';
+      set(view, { z: z ** d, ox: pin(x), oy: pin(y), k: d < 0 ? span(d, -.95, -.5) : d < 1 ? 1 : 0, t: clamp(1.4 - Math.abs(s - i) * 2.8), y: i - s });
+    });
+    tabs.forEach((b, i) => i === Math.round(s) ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  },
+  leave(el, p) {
+    const buffer = ease(span(p, .1, .32)), drive = ease(span(p, .38, .62)), ready = ease(span(p, .7, .84));
+    const at = 180 - Math.round(15 * buffer + 20 * drive); // minutes after noon
+    $('.clock i', el).textContent = Math.floor(at / 60) + ':' + String(at % 60).padStart(2, '0');
+    $('.clock small', el).textContent = drive === 1 ? 'Leave by' : drive ? 'Less a 20m drive' : buffer ? 'Less a 15m buffer' : 'Dentist';
+    $$('.steps li', el).forEach((li, i) => set(li, { r: [ready, drive, buffer, 1][i] }));
+    set(el, { note: span(p, .82, .9) });
+  },
+  hero(el, p) { set(el, { a: ease(span(p, .04, .38)), b: ease(span(p, 0, .78)) }); },
+  words(el, p) { const words = $$('.w', el), n = span(p, .05, .85) * words.length; words.forEach((w, i) => set(w, { o: .5 + .5 * clamp(n - i) })); },
+  rings(el, p) {
+    const last = stages.length - 1, q = span(p, 0, .74) * last, n = Math.floor(q);
+    const s = n + ease(span(q - n, .42, 1)); // rest on each list, then move inward
+    // The blue is full just before the next scene slides in, at 1 - 1/6
+    const out = ease(span(p, .76, .83)), size = Math.min(innerWidth, innerHeight) * .36;
+    [...rings.children].forEach((ring, i) => {
+      const d = s - i, near = clamp(1 - Math.abs(d));
+      const r = size * 2.5 ** d, [line, marks, dot] = ring.children;
+      ring.setAttribute('transform', `rotate(${d * 80})`);
+      ring.setAttribute('opacity', clamp(1.7 - Math.max(0, d) * 1.5) * (1 - out));
+      line.setAttribute('transform', `scale(${r})`);
+      line.setAttribute('stroke', near > .5 ? '#8fa9e6' : '#dbe5fa');
+      line.setAttribute('stroke-width', near > .5 ? 8 : 16);
+      marks.setAttribute('r', r + 20);
+      marks.setAttribute('opacity', near);
+      dot.setAttribute('cx', -r * Math.SQRT1_2);
+      dot.setAttribute('cy', -r * Math.SQRT1_2);
+      dot.setAttribute('opacity', near);
+    });
+    stages.forEach((stage, i) => {
+      const d = s - i;
+      set(stage, { y: clamp(-d, -1, 1), t: clamp(1.4 - Math.abs(d) * 2.8) * (1 - out), z: 3.2 ** d, k: clamp(d > 0 ? 1.5 - d * 3 : 1.7 + d * 2.2) * (1 - out) });
+    });
+    set(el, { fill: out * Math.hypot(innerWidth, innerHeight) / 45 });
+  },
+  day(el, p) {
+    const desk = $('.desk', el), fly = $('.fly', el), o = desk.getBoundingClientRect();
+    const a = $('.lift', el).getBoundingClientRect(), b = $('.drop', el).getBoundingClientRect();
+    const t = ease(span(p, .25, .68)), hop = Math.sin(Math.PI * t), done = span(p, .68, .73), held = span(p, .2, .25);
+    fly.style.height = a.height + (b.height - a.height) * t + 'px';
+    const pad = parseFloat(getComputedStyle($('.lift', el)).paddingTop);
+    fly.style.paddingBlock = pad + (2 - pad) * t + 'px';
+    fly.style.width = a.width + (b.width - a.width) * t + 'px';
+    fly.style.transform = `translate(${a.left - o.left + (b.left - a.left) * t}px,${a.top - o.top + (b.top - a.top) * t - hop * 50}px) rotate(${hop * -4}deg) scale(${1 + hop * .05})`;
+    set(el, { 'bar-on': ease(span(p, 0, .2)), fly: held * (1 - done), src: 1 - .7 * held + .7 * done, set: done });
+  },
+  about(el, p) {
+    const w = innerWidth, h = innerHeight, wide = w > 900, mix = (a, b, t) => a + (b - a) * t;
+    const core = ease(span(p, .18, .32)), ring = ease(span(p, .4, .6)), out = ease(span(p, .68, .88));
+    const side = Math.min(w * .42, h * .25, 200), radius = Math.min(w * (wide ? .2 : .34), h * (wide ? .31 : .18));
+    // Sizes shrink by ratio, not by steps, so pulling back keeps one steady speed. The tile starts far bigger than the screen.
+    const tile = 2.8 * Math.hypot(w, h) * (side / (2.8 * Math.hypot(w, h))) ** out, r = radius * (side * 6.5 / 24 / radius) ** out;
+    const x = mix(w * (wide ? .7 : .5), w / 2, out), y = mix(h * (wide ? .53 : .34), h * .38, out);
+    const [rect, path, dot] = $('.core', el).children;
+    const put = (node, attrs) => { for (const k in attrs) node.setAttribute(k, attrs[k]); };
+    put(rect, { x: x - tile / 2, y: y - tile / 2, width: tile, height: tile, rx: tile / 4 });
+    put(path, { transform: `translate(${x} ${y}) scale(${r / 100})`, 'stroke-dasharray': ring < 1 ? '1 2' : 'none', 'stroke-dashoffset': 1 - ring, opacity: ring ? 1 : 0 });
+    put(dot, { cx: x, cy: y, r: r * 2.3 / 6.5 * (.16 + .84 * core) });
+    const shown = [1 - span(p, .12, .17), span(p, .19, .25) * (1 - span(p, .34, .39)), span(p, .41, .47) * (1 - span(p, .62, .67)), span(p, .87, .94)];
+    [...$$('.beat', el), $('.lockup', el)].forEach((b, i) => set(b, { t: shown[i], y: 1 - shown[i] }));
+    set(el, { 'side-px': side + 'px' });
+    el.classList.toggle('back', out > 0); // blue behind the words, white once the view pulls back
+  },
+  end(el, p) { const t = ease(span(p, 0, .85)); $('.loop path', el).style.strokeDashoffset = 1 - t; set(el, { turn: (t - 1) * 90 + 'deg' }); },
+};
+
+const scenes = $$('[data-scene]').map(el => ({ el, draw: draw[el.dataset.scene], now: null }));
+
+// Titles: mark the part of the page that's under the upper middle of the window
+const marker = $('.mark'), titles = $$('.links a, .menu nav a'), places = $$('[data-nav]');
+let here;
+const locate = () => {
+  const line = innerHeight * .4, id = places.filter(e => { const r = e.getBoundingClientRect(); return r.top <= line && r.bottom > line; }).pop()?.dataset.nav ?? '';
+  if (id === here) return;
+  here = id;
+  titles.forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  const now = $('.links [aria-current]');
+  set(marker, now ? { x: now.offsetLeft + 'px', w: now.offsetWidth + 'px', show: 1 } : { show: 0 });
+};
+let queued = 0;
+const tick = () => {
+  queued = 0;
+  let moving = false;
+  if (!calm.matches) for (const s of scenes) {
+    const r = s.el.getBoundingClientRect(), away = r.bottom < 0 || r.top > innerHeight;
+    const goal = clamp(-r.top / (r.height - innerHeight)), gap = goal - s.now;
+    const next = s.now === null || away || Math.abs(gap) < .0004 ? goal : s.now + gap * .16; // glide towards the scroll position
+    if (next !== goal) moving = true;
+    if (next !== s.now) s.draw(s.el, s.now = next);
+  }
+  locate();
+  if (moving) wake();
+};
+const wake = () => { queued ||= requestAnimationFrame(tick); };
+const reset = () => {
+  document.documentElement.classList.toggle('motion', !calm.matches);
+  if (calm.matches) { $('.loop path').style.strokeDashoffset = 0; draw.leave($('.leave'), 1); }
+  scenes.forEach(s => { s.now = null; });
+  here = null;
+  wake();
+};
+addEventListener('scroll', wake, { passive: true });
+addEventListener('resize', reset);
+calm.addEventListener('change', reset);
+document.fonts?.ready.then(reset);
+reset();
+
+// Today's date and the time now, as at the top of the app's Today (no ticking seconds with reduced motion)
+const [todayEl, clockEl] = $$('.now div');
+const tell = () => {
+  const now = new Date(), [time, half] = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: calm.matches ? undefined : '2-digit' }).split(/\s/);
+  $('span', todayEl).textContent = now.toLocaleDateString('en-GB', { weekday: 'long' });
+  $('b', todayEl).textContent = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  $('b', clockEl).innerHTML = `${time} <i>${half}</i>`;
+};
+tell();
+$('.now').hidden = false;
+setInterval(tell, 1000);
+
+// Menu: close it when a title is chosen, or when the window grows wide enough for the header's own titles
+const menu = $('#menu'), shut = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+$$('a', menu).forEach(a => a.addEventListener('click', shut));
+matchMedia('(min-width: 1100px)').addEventListener('change', shut);
+
+// Scheduler buttons: scroll to the middle of that view's pause
+tabs.forEach((b, i) => b.addEventListener('click', () => {
+  const far = $('.far'), p = Math.min(FAR[1] + .02, FAR[0] + (FAR[1] - FAR[0]) * (i + REST / 2) / (views.length - 1));
+  scrollTo({ top: far.getBoundingClientRect().top + scrollY + (far.offsetHeight - innerHeight) * p, behavior: 'smooth' });
+}));
+
+// Where a track should scroll to show an item at its start edge
+const glide = (track, item) => track.scrollTo({ left: item.offsetLeft - track.firstElementChild.offsetLeft, behavior: calm.matches ? 'instant' : 'smooth' });
+
+// Slides: the active dot's fill animation is the timer
+const look = $('#look'), track = $('.track', look), slides = $$('.slide', look), dots = $('.dots', look), play = $('.play', look);
+dots.innerHTML = slides.map(s => { const h = $('h3', s); return `<button type="button" aria-label="${h.dataset.tab}: ${h.textContent}">${$('svg', h).outerHTML}<span>${h.dataset.tab}</span><i></i></button>`; }).join('');
+$('.controls', look).hidden = false;
+let at = 0, wanted = !calm.matches, seen = false, going = null;
+const sync = () => { look.classList.toggle('playing', wanted && seen); play.setAttribute('aria-label', wanted ? 'Pause slides' : 'Play slides'); };
+const show = i => { at = i; slides.forEach((s, j) => s.classList.toggle('on', j === i)); [...dots.children].forEach((d, j) => j === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')); };
+const go = i => { going = i; show(i); glide(track, slides[i]); };
+const stop = () => { wanted = false; sync(); };
+dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stop(); go([...dots.children].indexOf(b)); } });
+dots.addEventListener('animationend', () => { if (at < slides.length - 1) go(at + 1); else stop(); });
+play.addEventListener('click', () => { wanted = !wanted; if (wanted && at === slides.length - 1) go(0); sync(); });
+for (const type of ['pointerdown', 'wheel', 'keydown']) track.addEventListener(type, e => {
+  if (type === 'wheel' && Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // scrolling past the slides, not through them
+  if (type === 'keydown' && !/^(Arrow(Left|Right)|Home|End)$/.test(e.key)) return;
+  going = null; stop();
+}, { passive: true });
+track.addEventListener('scroll', () => {
+  const i = Math.round(track.scrollLeft / (slides[1].offsetLeft - slides[0].offsetLeft));
+  if (going !== null) { if (i === going) going = null; } else if (i !== at) show(i);
+}, { passive: true });
+calm.addEventListener('change', () => { if (calm.matches) stop(); });
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: .5 }).observe(track);
+show(0); sync();
+
+// A closer look: show the chosen picture and centre its part, without going past the edges
+const pictures = $$('.lens img'), spots = $$('.spots button');
+spots.forEach((b, i) => b.addEventListener('click', () => {
+  spots.forEach(x => x.setAttribute('aria-pressed', x === b));
+  let [x, y, z] = b.dataset.at.split(',').map(Number);
+  if (i && innerWidth < 700) z = Math.max(z * 1.4, 1.9);
+  pictures.forEach(img => {
+    const on = img.dataset.name === b.dataset.img;
+    img.classList.toggle('on', on);
+    img.style.transform = on ? `translate(${clamp(.5 - x * z, 1 - z, 0) * 100}%,${clamp(.5 - y * z, 1 - z, 0) * 100}%) scale(${z})` : '';
+  });
+}));
+
+// Cards
+const cards = $('.kind .track'), [prev, next] = $$('.arrows button');
+const ends = () => { prev.disabled = cards.scrollLeft < 4; next.disabled = cards.scrollLeft > cards.scrollWidth - cards.clientWidth - 4; };
+const step = n => cards.scrollBy({ left: n * (cards.children[1].offsetLeft - cards.children[0].offsetLeft), behavior: calm.matches ? 'instant' : 'smooth' });
+$('.arrows').hidden = false;
+prev.addEventListener('click', () => step(-1));
+next.addEventListener('click', () => step(1));
+cards.addEventListener('scroll', ends, { passive: true });
+addEventListener('resize', ends);
+ends();
+})();
+</script>
 </body>
 </html>
